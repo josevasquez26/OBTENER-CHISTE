@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GENERAR CHISTES</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #21BCFF;
+      padding: 20px;
+    }
+
+    .titulo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-radius: 5px;
+      border: 2px solid #000;
+      transition: background-color 0.3s ease;
+    }
+    .titulo:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .titulo:hover {
+      background-color: #51A2FF;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #31C950;
+      border-radius: 5px;
+      border: none;
+      transition: transform 0.2s ease, background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #9AE630;
+      transform: scale(1.05);
+    }
+
+    .container {
+      background-color: #2B7FFF;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: box-shadow 0.3s ease;
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .container:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    #contenedor-chiste {
+      margin-top: 30px;
+    }
+
+    #chiste {
+      background-color: white;
+      color: #222;
+      padding: 20px;
+      border-radius: 10px;
+      font-size: 18px;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      max-width: 700px;
+      margin: 20px auto 0 auto;
+    }
+
+    #chiste.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="titulo">
+    <h1>GENERAR CHISTES</h1>
+  </div>
+
+  <div class="container">
+    <button id="boton-obtener-chiste">Obtener chiste</button>
+
+    <div id="contenedor-chiste">
+      <div id="chiste">Haz clic en el botón para obtener un chiste</div>
+    </div>
+  </div>
+
+  <script>
+    const botonObtenerChiste = document.getElementById("boton-obtener-chiste");
+    const divChiste = document.getElementById("chiste");
+
+    botonObtenerChiste.addEventListener("click", () => {
+      divChiste.classList.remove("visible");
+
+      fetch("https://api.chucknorris.io/jokes/random")
+        .then(respuesta => {
+          if (!respuesta.ok) {
+            throw new Error("Error en la solicitud");
+          }
+          return respuesta.json();
+        })
+        .then(datos => {
+          divChiste.textContent = datos.value;
+
+          setTimeout(() => {
+            divChiste.classList.add("visible");
+          }, 50);
+        })
+        .catch(error => {
+          divChiste.textContent = "No se pudo obtener un chiste";
+          console.error(error);
+        });
+    });
+  </script>
+
+</body>
+</html>
+
+
